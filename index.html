@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yudrik · يُدرك: AI lecture enrichment</title>
+<meta name="description" content="Yudrik captures what the instructor explains beyond the slides and turns it into new slides and study material.">
+<link rel="icon" href="assets/logo.png">
+<style>
+:root{--navy:#0D184E;--navy2:#1F2A5C;--ink:#141B3D;--muted:#5A6386;--rose:#C97A86;--rose-d:#A85C6B;--rose-l:#F6E3E7;--blue-l:#EEF1F9;--line:#E2E6F2;--bg:#FAFBFE}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:5;background:rgba(250,251,254,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.brand .ar{color:var(--rose-d);font-weight:600}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font-size:14px}
+nav ul a{text-decoration:none;color:var(--muted)}
+nav ul a:hover{color:var(--navy)}
+header{background:var(--navy);color:#fff;overflow:hidden;position:relative}
+header .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:88px 24px 96px}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#E3A6B1;font-weight:700}
+h1{font-size:52px;line-height:1.08;margin:14px 0 18px;letter-spacing:-.02em}
+h1 .ar{color:#E3A6B1;font-weight:700}
+.lead{font-size:19px;color:#C9D0E8;max-width:560px;margin:0 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:6px 12px;border:1px solid rgba(255,255,255,.22);border-radius:999px;color:#DCE1F2}
+.hero-logo{justify-self:center;position:relative}
+.hero-logo img{width:240px;height:240px;border-radius:54px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.waves{position:absolute;inset:-40px;pointer-events:none}
+section{padding:84px 0;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--rose-d)}
+h2{font-size:34px;line-height:1.2;margin:10px 0 14px;color:var(--navy);letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:17px;max-width:720px;margin:0 0 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{margin:0 0 6px;font-size:18px;color:var(--navy)}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.card.hl{background:var(--rose-l);border-color:#EBC3CA}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;background:var(--blue-l);color:var(--navy);font-weight:700;font-size:14px;margin-bottom:12px}
+.card.hl .num{background:#fff;color:var(--rose-d)}
+.flow{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px 20px;margin-bottom:22px}
+.flow img{width:100%;height:auto;display:block}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.step b{display:block;color:var(--navy);font-size:15px;margin-bottom:4px}
+.step span{font-size:13.5px;color:var(--muted)}
+.step small{display:block;margin-top:10px;font-size:12px;color:var(--rose-d);font-weight:600}
+.note{display:inline-flex;gap:8px;align-items:center;background:#FFF7E6;border:1px solid #F3DDA8;color:#7A5A12;font-size:13.5px;padding:8px 14px;border-radius:10px;margin-bottom:26px}
+.example{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:stretch}
+.slide{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.slide .bar{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:10px 16px;background:var(--blue-l);color:var(--navy2)}
+.slide.gen .bar{background:var(--rose-l);color:var(--rose-d)}
+.slide .body{padding:20px 18px;flex:1}
+.slide h4{margin:0 0 12px;font-size:17px;color:var(--navy)}
+.slide ul{margin:0;padding-left:18px;font-size:14.5px}
+.slide li{margin-bottom:8px}
+.speech{font-size:14.5px;background:#F7F8FC;border-left:3px solid var(--rose);padding:12px 14px;border-radius:8px;direction:rtl;text-align:right;line-height:1.9}
+.speech em{font-style:normal;background:#FFF1C9;border-radius:4px;padding:0 3px}
+.found{margin-top:14px;font-size:13.5px;color:var(--muted)}
+.found li{margin-bottom:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 18px}
+.tag{font-size:11.5px;padding:4px 9px;border-radius:999px;background:var(--blue-l);color:var(--navy2);font-weight:600}
+.tag.r{background:var(--rose-l);color:var(--rose-d)}
+.tag.y{background:#FFF1C9;color:#7A5A12}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.shot img{width:100%;display:block}
+.shot p{margin:0;padding:12px 16px;font-size:14px;color:var(--muted)}
+.shot p b{color:var(--navy)}
+.shot.wide{grid-column:span 2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:16px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.stat .v{font-size:40px;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.stat .k{font-weight:700;color:var(--ink);font-size:15px}
+.stat .d{font-size:13.5px;color:var(--muted)}
+.fine{font-size:13px;color:var(--muted)}
+.stack{display:flex;flex-wrap:wrap;gap:10px}
+.stack span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:14px}
+.stack span b{color:var(--navy)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+footer{background:var(--navy);color:#C9D0E8;padding:40px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+@media (max-width:900px){
+ header .wrap{grid-template-columns:1fr;padding:64px 24px}
+ .hero-logo{display:none}
+ h1{font-size:40px}
+ .grid3,.example,.stats,.two{grid-template-columns:1fr}
+ .steps{grid-template-columns:1fr 1fr}
+ .shots{grid-template-columns:1fr}.shot.wide{grid-column:auto}
+ nav ul{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+ <a class="brand" href="#top"><img src="assets/logo.png" alt="">Yudrik <span class="ar">يُدرك</span></a>
+ <ul><li><a href="#problem">Problem</a></li><li><a href="#how">How it works</a></li><li><a href="#example">Example</a></li><li><a href="#app">App</a></li><li><a href="#results">Results</a></li></ul>
+</div></nav>
+
+<header id="top"><div class="wrap">
+ <div>
+  <div class="eyebrow">AI graduation project · 2026</div>
+  <h1>Yudrik <span class="ar">يُدرك</span><br>Never lose what the instructor explains.</h1>
+  <p class="lead">An iPad app that listens to the lecture, finds what the instructor explains beyond the slides, and turns it into new slides and study material, with a clear source for every addition.</p>
+  <div class="chips"><span class="chip">Live speech</span><span class="chip">Arabic + English</span><span class="chip">Explainable AI</span><span class="chip">Personalized study</span></div>
+ </div>
+ <div class="hero-logo">
+  <svg class="waves" viewBox="0 0 320 320"><g fill="none" stroke="#C97A86" stroke-width="3" stroke-linecap="round" opacity=".55"><path d="M30,110 Q10,160 30,210"/><path d="M8,90 Q-18,160 8,230"/><path d="M290,110 Q310,160 290,210"/><path d="M312,90 Q338,160 312,230"/></g></svg>
+  <img src="assets/logo.png" alt="Yudrik logo">
+ </div>
+</div></header>
+
+<section id="problem"><div class="wrap">
+ <div class="label">The problem</div>
+ <h2>The most useful part of a lecture is never written down</h2>
+ <p class="sub">Slides hold short points. The instructor adds the definitions, examples and warnings that make them make sense, often mixing Arabic and English. Taking notes while listening is hard, so much of it is lost.</p>
+ <div class="grid3">
+  <div class="card"><div class="num">1</div><h3>Slides are short</h3><p>Bullets list the topic, not the explanation behind it.</p></div>
+  <div class="card hl"><div class="num">2</div><h3>Speech holds the knowledge</h3><p>Examples, emphasis and clarifications exist only in what the instructor says.</p></div>
+  <div class="card"><div class="num">3</div><h3>Notes miss it</h3><p>Students can't listen, understand and write everything at the same time.</p></div>
+ </div>
+</div></section>
+
+<section id="how"><div class="wrap">
+ <div class="label">How it works</div>
+ <h2>From spoken explanation to learning material</h2>
+ <p class="sub">Slides are prepared before class. During the lecture, speech is processed live in short segments and matched to the right slide. Only verified new information becomes a new slide.</p>
+ <div class="flow"><img src="assets/flow.png" alt="Instructor speech → ASR → NLP → LLMs"></div>
+ <div class="steps">
+  <div class="step"><b>1 · Prepare slides</b><span>Extract text, describe diagrams, find topics.</span><small>Qwen2.5-VL · Qwen3-4B</small></div>
+  <div class="step"><b>2 · Transcribe</b><span>Live speech to text with word timestamps.</span><small>Whisper large-v3</small></div>
+  <div class="step"><b>3 · Align</b><span>Match each segment to its slide, following slide order.</span><small>BGE-M3 · BM25 · Viterbi</small></div>
+  <div class="step"><b>4 · Compare</b><span>Keep only facts not already on the slides.</span><small>Embeddings · NLI · LLM vote</small></div>
+  <div class="step"><b>5 · Generate</b><span>New slides in the instructor's style, plus summaries, Q&amp;A and examples.</span><small>Grounded LLM generation</small></div>
+ </div>
+</div></section>
+
+<section id="example"><div class="wrap">
+ <div class="label">Example</div>
+ <h2>One slide, enriched</h2>
+ <div class="note">ⓘ Illustrative example written for this page. It shows what Yudrik produces; it is not a real recording.</div>
+ <div class="example">
+  <div class="slide"><div class="bar">Original slide</div><div class="body">
+   <h4>Classification and Regression</h4>
+   <ul><li><b>Classification</b> predicts a category.</li><li><b>Regression</b> predicts a continuous value.</li></ul>
+  </div></div>
+  <div class="slide"><div class="bar">What the instructor said</div><div class="body">
+   <div class="speech">يعني مثلاً الـ <em>spam filter</em> هذا classification لأنه يطلع label. لكن لو نبي نتوقع <em>سعر البيت</em> هذا regression. و<em>انتبهوا</em>: الـ logistic regression اسمها regression بس هي classification.</div>
+   <ul class="found"><li>2 examples not on the slide</li><li>1 warning, emphasized → <b>high importance</b></li></ul>
+  </div></div>
+  <div class="slide gen"><div class="bar">Generated slide</div><div class="body">
+   <h4>Classification vs. Regression: examples</h4>
+   <ul><li>Spam filter → <b>classification</b> (outputs a label)</li><li>House price → <b>regression</b> (outputs a number)</li><li>⚠ Logistic regression is a <b>classification</b> method, despite its name</li></ul>
+  </div>
+  <div class="tags"><span class="tag r">AI-generated</span><span class="tag">From speech · 12:41–13:05</span><span class="tag">Linked to slide 3</span><span class="tag y">High importance</span></div></div>
+ </div>
+</div></section>
+
+<section id="app"><div class="wrap">
+ <div class="label">The app</div>
+ <h2>Designed for the iPad, built around the lecture</h2>
+ <p class="sub">Students start a lecture, watch the slides enrich live, and generate the study material they need afterwards.</p>
+ <div class="shots">
+  <div class="shot"><img src="assets/live.jpg" alt="Live lecture screen" loading="lazy"><p><b>Live lecture.</b> Slides and the live transcript side by side.</p></div>
+  <div class="shot"><img src="assets/enriched.jpg" alt="Enriched lecture screen" loading="lazy"><p><b>Enriched slides.</b> AI additions stay separate, with importance and source.</p></div>
+  <div class="shot"><img src="assets/study.jpg" alt="Study support screen" loading="lazy"><p><b>Study support.</b> Q&amp;A, summaries and examples, each linked to its slide.</p></div>
+  <div class="shot"><img src="assets/home.jpg" alt="Home screen" loading="lazy"><p><b>Home.</b> Recent lectures and how the app works.</p></div>
+  <div class="shot wide"><img src="assets/ipad.jpg" alt="Yudrik on the iPad home screen" loading="lazy"><p><b>On the iPad.</b> Widgets show the live lecture and today's classes.</p></div>
+ </div>
+</div></section>
+
+<section id="results"><div class="wrap">
+ <div class="label">Preliminary results</div>
+ <h2>Early prototype numbers</h2>
+ <p class="sub">From a working prototype tested on sample lecture recordings. Full evaluation on new lectures is planned for the next phase.</p>
+ <div class="stats">
+  <div class="stat"><div class="v">14.2%</div><div class="k">Word error rate</div><div class="d">Mixed Arabic–English speech</div></div>
+  <div class="stat"><div class="v">95%</div><div class="k">Technical-term recall</div><div class="d">English terms kept correctly</div></div>
+  <div class="stat"><div class="v">55.3%</div><div class="k">Top-1 slide alignment</div><div class="d">Live, exact slide; target ≥ 60%</div></div>
+ </div>
+ <p class="fine">Preliminary figures on a small sample; not final results.</p>
+</div></section>
+
+<section><div class="wrap two">
+ <div>
+  <div class="label">Built with</div>
+  <h2>Stack</h2>
+  <div class="stack"><span><b>Whisper</b> ASR</span><span><b>BGE-M3</b> embeddings</span><span><b>BM25</b></span><span><b>Online Viterbi</b></span><span><b>mDeBERTa</b> NLI</span><span><b>Qwen</b> LLM / VLM</span><span><b>Flutter</b> iPad</span><span><b>AWS</b> GPU</span><span><b>SQLite</b></span><span><b>Figma</b></span></div>
+ </div>
+ <div>
+  <div class="label">Responsible by design</div>
+  <h2>Built to be trusted</h2>
+  <div class="stack"><span><b>Privacy</b> · no recordings stored; data stays on the iPad</span><span><b>Transparency</b> · every addition linked to its source</span><span><b>Oversight</b> · uncertain content clearly marked</span></div>
+ </div>
+</div></section>
+
+<footer><div class="wrap">
+ <div><b>Yudrik · يُدرك</b> · AI graduation project, team of 4 · 2026</div>
+ <div>Page by <b>Shaden Alsaif</b></div>
+</div></footer>
+
+</body>
+</html>
